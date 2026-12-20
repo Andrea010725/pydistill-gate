@@ -24,6 +24,13 @@ except ImportError:
     np = None  # type: ignore
     HAS_NUMPY = False
 
+try:
+    import PIL  # noqa: F401
+
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
+
 from pydistill_gate import (  # noqa: E402
     EvidenceLayer,
     GateDecision,
@@ -256,6 +263,7 @@ class TestCLIAndCompliance(unittest.TestCase):
             p_rem = subprocess.run([sys.executable, str(script), removed], capture_output=True, text=True, timeout=10)
             self.assertNotEqual(p_rem.returncode, 0)
 
+    @unittest.skipUnless(HAS_PIL, "Pillow not installed (needed only for OpenAI image asset validation)")
     def test_openai_compliance_validator_and_zip_packager(self) -> None:
         p = subprocess.run(
             [sys.executable, str(REPO_ROOT / "submission" / "build_and_validate.py")],
