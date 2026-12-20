@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-pure-stdlib:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests (pure stdlib, no numpy)
+        run: python3 -m unittest discover -s tests -k "not test_openai_compliance_validator_and_zip_packager" -v
+
+  validate-openai-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: python3 -m pip install --upgrade pip numpy pillow
+      - name: Run full test suite (with numpy + OpenAI validator)
+        run: python3 -m unittest discover -s tests -v
+      - name: Build and validate OpenAI Skills-only ZIP
+        run: python3 submission/build_and_validate.py

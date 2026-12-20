@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pydistill-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency Python log/data distillation and three-layer numerical verification gates for ML engineering.",
+  "author": {
+    "name": "Andrea010725",
+    "url": "https://github.com/Andrea010725/pydistill-gate"
+  },
+  "repository": "https://github.com/Andrea010725/pydistill-gate",
+  "license": "MIT",
+  "skills": "./skills/",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PyDistill Gate",
+        "shortDescription": "ML log distill & math gates",
+        "longDescription": "PyDistill Gate is a self-contained, zero-dependency Python 3.9+ standard-library skill for Python and machine learning workflows. It makes zero network calls, collects zero telemetry, and runs deterministically inside the execution environment.\n\nTwo core capabilities:\n1. Selective Context Distillation (`inspect`, `zoom`): collapses repetitive training and CI logs via unsupervised template clustering while preserving boundary lines and NaN/Inf/error anomalies; profiles large or dirty CSV/TSV, JSON/JSONL, and binary .npz/.npy arrays (with optional NumPy); generates decorator-aware Python AST skeletons and single-symbol zooms with 1-hop local dependency signatures.\n2. Three-Layer Numerical Verification Gates (`init-gate`, `gate`): prevents false-passing math and ML tests by requiring orthogonal evidence across @contract (shapes, dtypes, extreme/saturated inputs), @self_consistency (finite-difference gradcheck, permutation invariance, conservation, idempotence), and @definition_anchor (degenerate limits, analytical closed forms, independent references). Every run returns a structured three-valued Evidence Receipt: ACCEPT, FAIL (with +-6 line crash context), or INSUFFICIENT_EVIDENCE.\n\nEmpirically calibrated for selective use: native grep/rg is preferred for known symbol lookups across multi-file repositories, while PyDistill Gate excels on noisy logs, messy datasets, and numerical correctness.",
+        "developerName": "Andrea010725",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://andrea010725.github.io/pydistill-gate/",
+        "supportURL": "https://github.com/Andrea010725/pydistill-gate/issues",
+        "privacyPolicyURL": "https://andrea010725.github.io/pydistill-gate/privacy.html",
+        "termsOfServiceURL": "https://andrea010725.github.io/pydistill-gate/terms.html",
+        "defaultPrompt": [
+          "Distill this training log and highlight every NaN, divergence, or anomaly.",
+          "Scaffold and run a three-layer numerical gate for my custom PyTorch or NumPy loss.",
+          "Profile this CSV or NPZ dataset and report missing values, non-finite counts, and ranges."
+        ],
+        "brandColor": "#0F766E",
+        "brandColorDark": "#2DD4BF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "screenshots": [
+          "./assets/screenshot-1-distill.png",
+          "./assets/screenshot-2-gate.png"
+        ]
+      }
+    }
+  }
+}
