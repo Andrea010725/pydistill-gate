@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PyDistill Gate — ML Log Distillation & Three-Layer Numerical Verification</title>
-  <meta name="description" content="Zero-dependency Python 3.9+ standard-library OpenAI Agent Plugin for deterministic ML log/data distillation and three-layer numerical verification gates." />
+  <meta name="description" content="Inspect ML logs and test Python implementations against synthetic examples for five common numerical algorithms." />
   <style>
     :root {
       --bg: #0b1220;
@@ -65,7 +65,7 @@
     <header>
       <a class="brand" href="./">
         <span>PyDistill Gate</span>
-        <span class="badge">v1.0.0 · Skills-Only</span>
+        <span class="badge">v1.1.0 · Python + MCP</span>
       </a>
       <nav>
         <a href="https://github.com/Andrea010725/pydistill-gate">GitHub</a>
@@ -75,46 +75,37 @@
     </header>
 
     <main>
-      <h1>Deterministic ML Log Distillation &amp; Three-Layer Numerical Gates</h1>
+      <h1>Find training failures and check the math</h1>
       <p class="lead">
-        A self-contained, zero-dependency Python 3.9+ standard-library plugin for ChatGPT and Codex.
-        Zero network calls. Zero telemetry. Runs directly inside the agent execution environment.
+        PyDistill Gate helps you inspect Python training runs and compare numerical code with independent examples.
+        The Python commands work offline. An optional, read-only service supplies synthetic tests for five ML algorithms.
       </p>
 
       <div class="grid">
         <div class="card">
-          <h2>1. Selective Context Distillation</h2>
-          <p>Collapses repetitive training and CI logs via unsupervised template clustering while preserving restarts and NaN/Inf anomalies. Profiles dirty CSV/TSV, JSONL, and .npz/.npy files, and zooms into single Python symbols with 1-hop local dependencies.</p>
+          <h2>Inspect logs and data</h2>
+          <p>Find the line where a loss became non-finite, check nearby warnings and see when training restarted. Inspect a data file or zoom in on one Python function. Long reports show selected examples.</p>
         </div>
         <div class="card">
-          <h2>2. Three-Layer Numerical Gates</h2>
-          <p>Catches false-passing math and ML tests by enforcing orthogonal checks across <code>@contract</code>, <code>@self_consistency</code>, and <code>@definition_anchor</code>, returning a strict Evidence Receipt: <code>ACCEPT</code>, <code>FAIL</code>, or <code>INSUFFICIENT_EVIDENCE</code>.</p>
+          <h2>Test your implementation</h2>
+          <p>Check input and output shapes, compare gradients with finite differences and test against an independent reference. Each report identifies the checks that passed, failed or lack evidence.</p>
         </div>
         <div class="card">
-          <h2>3. Auditable &amp; Privacy-First</h2>
-          <p>Pure Python stdlib (<code>numpy</code> optional). No remote server, no external API keys, no analytics, and no arbitrary shell execution wrapper.</p>
+          <h2>Compare synthetic examples</h2>
+          <p>Request a public example for cross-entropy, focal loss, LayerNorm, RMSNorm or masked attention. The service needs only identifiers and numeric settings. Run the comparison in your Python environment.</p>
         </div>
       </div>
 
-      <h2 class="section-title">Example Output</h2>
-      <pre><span class="cmd">$ python3 scripts/pydistill_gate.py inspect assets/sample_train.log</span>
-<span class="ok">[inspect: 8,592 -&gt; 716 est. tokens (-91.7%)]</span>
-LOG sample_train.log: 412 lines -&gt; 10 distinct templates (unsupervised clustering)
-  dominant_patterns (collapsed): [x370 | L4..L411] [STEP] ...
-  <span class="warn">anomaly_lines (2 matches):</span>
-    <span class="err">L135: [EVAL] run=1 epoch=12 val_loss=NaN grad_norm=142.800 ckpt=ckpt_r1_e12.pt</span>
-    <span class="err">L136: [WARNING] Divergence detected (val_loss=NaN); restarting with lr=1e-4</span>
-
-<span class="cmd">$ python3 scripts/pydistill_gate.py gate assets/focal_loss.gate.py</span>
-  <span class="ok">[1] Contract         PASS (1)</span>   (finite on extreme &amp; saturated logits, gamma=0..2)
-  <span class="ok">[2] Self-Consistent  PASS (1)</span>   (max_err=1.65e-10)
-  <span class="ok">[3] Def-Anchor       PASS (1)</span>   (gamma0_ce_err=2.78e-17, uniform_err=0.00e+00)
+      <h2 class="section-title">Try a focal loss check</h2>
+      <p>At a target probability of 0.8, cross-entropy is about 0.22314. Focal loss with gamma 2 multiplies it by 0.04, giving about 0.00893. A function can pass a gradient check and still compute the wrong loss. The independent example helps detect that mistake.</p>
+      <pre><span class="cmd">$ python3 scripts/pydistill_gate.py gate assets/focal_loss.gate.py</span>
 <span class="ok">Decision: ACCEPT</span></pre>
+      <p>Run this bundled example from the skill folder with Python 3.9+ and NumPy. The example also works offline. Review scripts and imports before running them in an isolated environment. Passing covers only the checks you ran.</p>
 
       <h2 class="section-title">Support &amp; Documentation</h2>
       <ul>
-        <li>Source code &amp; issue tracker: <a style="color:var(--accent)" href="https://github.com/Andrea010725/pydistill-gate/issues">github.com/Andrea010725/pydistill-gate/issues</a></li>
-        <li>License: MIT License</li>
+        <li>Public support on GitHub Issues · Remove private data before posting. <a style="color:var(--accent)" href="https://github.com/Andrea010725/pydistill-gate/issues">github.com/Andrea010725/pydistill-gate/issues</a></li>
+        <li>PyDistill Gate by Andrea010725 · MIT License · Free to use</li>
       </ul>
     </main>
 

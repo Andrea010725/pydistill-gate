@@ -19,29 +19,22 @@
   <div class="wrap">
     <p><a href="./">&larr; Back to PyDistill Gate</a></p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective Date: December 20, 2026 · Applies to: PyDistill Gate (OpenAI Agent Plugin &amp; Python Scripts)</p>
+    <p class="meta">December 20, 2026 · PyDistill Gate 1.1</p>
+    <div class="box">You can run all four Python commands offline. When you request an independent reference, the optional service generates a small synthetic example. Keep source files, logs, credentials and private datasets out of reference requests.</div>
 
-    <div class="box">
-      <strong>Summary:</strong> PyDistill Gate does not collect, transmit, store, sell, or share any personal data, source code, training logs, datasets, or telemetry. It operates exclusively inside the user's or host platform's local/sandbox execution environment with zero network calls.
-    </div>
+    <h2>Local work</h2>
+    <p>The Python commands read the inputs you select in your execution environment. Reports can include file paths, example lines and error details. Generated test files stay there until you or your host remove them. The bundled commands do not send these files to the reference service. A gate executes the selected Python script and its imports, which have their own behavior. Only run trusted code in an isolated environment.</p>
 
-    <h2>1. Information We Collect</h2>
-    <p>PyDistill Gate collects <strong>no</strong> personal information, account credentials, usage analytics, crash reports, or file contents. The plugin does not operate any remote backend server or external API.</p>
+    <h2>Optional reference requests</h2>
+    <p>The two read-only tools list supported cases or calculate reference values. Their arguments are public algorithm and case identifiers and optional numeric settings such as gamma or epsilon. The service checks these fields and rejects unexpected tool arguments. Keep personal information out of all requests, including invalid inputs.</p>
+    <p>The application processes a request in memory for the duration of the call. It has no accounts, persistent database, advertising, analytics or application request logs. The application keeps no request history after the response. It does not sell request data.</p>
 
-    <h2>2. How Data Is Processed</h2>
-    <p>All log distillation, dataset profiling, Python AST inspection, and three-layer numerical verification checks run deterministically using the Python standard library (and optional local NumPy) directly within your ChatGPT, Codex, or local Python environment. Files you provide to the plugin never leave that execution environment via PyDistill Gate.</p>
+    <h2>Hosting and retention</h2>
+    <p>The hosted reference service uses Cloudflare Workers. Network requests include technical information such as the connecting client's IP address, protocol metadata and request headers. Cloudflare processes traffic for delivery and security. The Worker configuration disables Workers Logs. Cloudflare's own infrastructure processing and retention are described in its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
+    <p>Your chat or execution host may retain conversations, files and tool results according to your account settings and its policies. For ChatGPT and Codex, see the <a href="https://openai.com/policies/privacy-policy/">OpenAI privacy policy</a>. GitHub hosts these pages and public support discussions under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 
-    <h2>3. Third-Party Services</h2>
-    <p>PyDistill Gate makes zero outbound network connections and integrates no third-party SDKs, trackers, or advertising services. When used inside ChatGPT or Codex, your interaction with the host platform remains governed by OpenAI's Privacy Policy.</p>
-
-    <h2>4. Open-Source Auditability</h2>
-    <p>The entire source code of PyDistill Gate is publicly auditable under the MIT License at <a href="https://github.com/Andrea010725/pydistill-gate">github.com/Andrea010725/pydistill-gate</a>.</p>
-
-    <h2>5. Changes to This Policy</h2>
-    <p>If this Privacy Policy is updated, the revised version and effective date will be posted on this page.</p>
-
-    <h2>6. Contact</h2>
-    <p>For privacy questions or security reports, please open an issue at <a href="https://github.com/Andrea010725/pydistill-gate/issues">github.com/Andrea010725/pydistill-gate/issues</a>.</p>
+    <h2>Your choices and contact</h2>
+    <p>Use the Python commands directly or ask to stay offline to skip reference calls. Delete generated files in your workspace and use your host's controls for conversations and uploads. For general questions, contact Andrea010725 via <a href="https://github.com/Andrea010725/pydistill-gate/issues">GitHub Issues</a>. Issues are public and may remain visible until edited or removed. Do not post secrets, personal information, raw logs or private code.</p>
   </div>
 </body>
 </html>
